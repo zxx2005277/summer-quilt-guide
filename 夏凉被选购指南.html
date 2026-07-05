@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>夏凉被选购指南</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: #fff;
+      color: #3d3434;
+    }
+
+    .app { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      background: #fff5f5;
+      border-right: 1px solid #f6dada;
+      padding: 28px 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand { margin-bottom: 28px; }
+    .brand h1 { font-size: 24px; color: #9f5e5e; line-height: 1.25; margin-bottom: 8px; }
+    .brand p { color: #947575; font-size: 14px; }
+
+    .category-block { margin-bottom: 24px; }
+    .category-title { font-size: 15px; font-weight: 800; color: #8f5555; margin-bottom: 10px; }
+
+    .category-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 14px;
+      color: #6f5555;
+      cursor: pointer;
+      line-height: 1.35;
+      margin-bottom: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .category-btn:hover,
+    .category-btn.active {
+      background: #ffe4e1;
+      color: #7d3f3f;
+      box-shadow: 0 8px 20px rgba(232, 160, 160, 0.18);
+    }
+
+    .category-name { display: block; font-weight: 700; font-size: 14px; }
+    .category-desc { display: block; font-size: 12px; color: #9d7777; margin-top: 3px; }
+
+    .main {
+      flex: 1;
+      background: #fff;
+      padding: 28px;
+      padding-bottom: 170px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .page-title h2 { color: #7e4a4a; font-size: 30px; margin-bottom: 6px; }
+    .page-title p { color: #9b7c7c; font-size: 14px; }
+
+    .search { width: min(360px, 100%); }
+    .search input {
+      width: 100%;
+      border: 1px solid #f2caca;
+      background: #fffafa;
+      border-radius: 999px;
+      padding: 13px 18px;
+      outline: none;
+      color: #664d4d;
+      font-size: 14px;
+    }
+
+    .search input:focus {
+      border-color: #e8a0a0;
+      box-shadow: 0 0 0 4px rgba(232, 160, 160, 0.14);
+    }
+
+    .guide {
+      position: fixed;
+      top: 20px;
+      left: 310px;
+      z-index: 20;
+      background: #fff5f5;
+      border: 1px solid #f4cdcd;
+      color: #8a5555;
+      padding: 12px 16px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(194, 117, 117, 0.16);
+      animation: fadeOut 4.5s ease forwards;
+    }
+
+    @keyframes fadeOut {
+      0%, 72% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      position: relative;
+      background: #fff;
+      border: 1px solid #f6dddd;
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: 0 16px 38px rgba(141, 82, 82, 0.11);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 46px rgba(141, 82, 82, 0.16);
+    }
+
+    .cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff0f0;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9f6a6a;
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+      padding: 18px;
+    }
+
+    .cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #fff8f8;
+      border-radius: 16px;
+    }
+
+    .favorite {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.88);
+      color: #c79b9b;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(80, 50, 50, 0.12);
+      transition: all 0.2s ease;
+      z-index: 2;
+    }
+
+    .favorite.active { color: #e14f67; transform: scale(1.08); }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .name { font-size: 21px; color: #5e3d3d; font-weight: 800; }
+    .price { color: #d26f6f; font-weight: 900; font-size: 20px; white-space: nowrap; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+    .tag {
+      background: #fff5f5;
+      color: #9a6262;
+      border: 1px solid #f3d1d1;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .reserve-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .qty {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #f2caca;
+      background: #fffafa;
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .qty button {
+      width: 32px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: #9a6262;
+      font-size: 18px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .qty input {
+      width: 38px;
+      height: 34px;
+      border: none;
+      outline: none;
+      text-align: center;
+      background: transparent;
+      color: #674848;
+      font-weight: 800;
+    }
+
+    .reserve {
+      border: none;
+      background: #e8a0a0;
+      color: #fff;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(232, 160, 160, 0.28);
+      white-space: nowrap;
+    }
+
+    .compare-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #7f6262;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #e8a0a0;
+      opacity: 0;
+    }
+
+    .compare-label.active .pulse {
+      opacity: 1;
+      animation: spinPulse 0.8s ease;
+    }
+
+    @keyframes spinPulse {
+      from { transform: rotate(0deg) scale(0.5); opacity: 0.2; }
+      50% { transform: rotate(180deg) scale(1.5); opacity: 1; }
+      to { transform: rotate(360deg) scale(1); opacity: 1; }
+    }
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 70px 20px;
+      border: 1px dashed #edc4c4;
+      border-radius: 24px;
+      background: #fffafa;
+      color: #9a6c6c;
+      font-size: 18px;
+    }
+
+    .bottom-panel {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .panel {
+      background: #fffafa;
+      border: 1px solid #f2d5d5;
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .panel h3 { color: #7f4b4b; font-size: 18px; margin-bottom: 12px; }
+
+    .mini-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: #8a6868;
+      font-size: 14px;
+    }
+
+    .mini-item {
+      background: #fff;
+      border: 1px solid #f2d0d0;
+      border-radius: 999px;
+      padding: 8px 12px;
+    }
+
+    .collection-btn {
+      border: none;
+      background: #e8a0a0;
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .fixed-compare {
+      position: fixed;
+      left: 310px;
+      right: 28px;
+      bottom: 22px;
+      z-index: 15;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: #5e3d3d;
+      color: #fff;
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: 0 18px 45px rgba(79, 45, 45, 0.25);
+    }
+
+    .fixed-compare button {
+      border: none;
+      background: #ffe4e1;
+      color: #744343;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      z-index: 50;
+      background: rgba(54, 35, 35, 0.42);
+      padding: 18px;
+    }
+
+    .modal-card {
+      width: min(860px, 100%);
+      max-height: 82vh;
+      overflow: auto;
+      background: #fff;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 26px 70px rgba(40, 20, 20, 0.28);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h3 { color: #6a4141; font-size: 22px; }
+
+    .close {
+      border: none;
+      background: #fff0f0;
+      color: #8a5555;
+      border-radius: 999px;
+      padding: 8px 13px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .reserve-confirm {
+      display: grid;
+      gap: 14px;
+      color: #6a4a4a;
+      line-height: 1.7;
+    }
+
+    .date-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #fffafa;
+      border: 1px solid #f2d5d5;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .date-row input {
+      border: 1px solid #f2caca;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #674848;
+      background: #fff;
+    }
+
+    .confirm-btn {
+      justify-self: start;
+      border: none;
+      background: #e8a0a0;
+      color: #fff;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #f1dada;
+      text-align: left;
+      padding: 12px 10px;
+      vertical-align: top;
+    }
+
+    th { color: #7c4e4e; background: #fff5f5; }
+    .high-price { color: #d84f4f; font-weight: 900; }
+    .unique { color: #377ec8; font-weight: 800; }
+
+    @media (max-width: 980px) {
+      .bottom-panel { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .app { display: block; }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 12;
+        width: 100%;
+        height: auto;
+        padding: 16px 14px;
+        border-right: none;
+        border-bottom: 1px solid #f6dada;
+      }
+
+      .brand { margin-bottom: 14px; }
+      .brand h1 { font-size: 20px; }
+
+      .category-scroll {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .category-block { display: contents; }
+      .category-title { display: none; }
+
+      .category-btn {
+        width: auto;
+        min-width: 155px;
+        flex: 0 0 auto;
+        background: #fff;
+        border: 1px solid #f2d0d0;
+      }
+
+      .main { padding: 18px 14px 170px; }
+      .topbar { display: block; }
+      .page-title { margin-bottom: 14px; }
+      .grid { grid-template-columns: 1fr; gap: 18px; }
+
+      .guide {
+        left: 14px;
+        right: 14px;
+        top: auto;
+        bottom: 92px;
+        text-align: center;
+      }
+
+      .fixed-compare {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .actions {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .reserve-row {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="guide">从左边的分类开始，找到适合你的夏凉被 👆</div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>夏凉被选购指南</h1>
+        <p>按面料材质筛选，找到更适合你的那一床。</p>
+      </div>
+      <div class="category-scroll" id="categoryList"></div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="page-title">
+          <h2>温柔清爽的夏日好被</h2>
+          <p id="resultText">共 12 款产品</p>
+        </div>
+
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="搜索被子名称，如：纯棉、天丝" />
+        </div>
+      </div>
+
+      <section class="grid" id="productGrid"></section>
+      <div class="empty" id="emptyState">☁️ 暂无该分类产品，试试其他材质吧~</div>
+
+      <section class="bottom-panel">
+        <div class="panel">
+          <h3>最近浏览</h3>
+          <div class="mini-list" id="recentList">暂无浏览记录</div>
+        </div>
+
+        <div class="panel">
+          <h3>我的收藏（<span id="favCount">0</span>款）</h3>
+          <button class="collection-btn" id="showFavorites">查看收藏</button>
+        </div>
+
+        <div class="panel">
+          <h3>我的预定（<span id="reserveCount">0</span>单）</h3>
+          <button class="collection-btn" id="showReservations">查看预定</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="fixed-compare" id="compareBar">
+    <strong id="compareText">已选 0 款对比</strong>
+    <button id="showCompare">查看对比详情</button>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">详情</h3>
+        <button class="close" id="closeModal">关闭</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { name: "软糯纯棉被", price: 199, category: "纯棉", group: "天然亲肤类", tags: ["母婴级", "软糯透气", "可水洗"], image: "https://img.alicdn.com/imgextra/i4/92042735/O1CN012uVHw01W4gNagrptO_!!92042735-0-alimamacc.jpg" },
+      { name: "丝滑天丝被", price: 329, category: "天丝/莱赛尔", group: "天然亲肤类", tags: ["自带凉感", "丝滑垂顺", "天然环保"], image: "https://img.alicdn.com/imgextra/i4/2212948588015/O1CN01X07GFJ294vbBNnzup_!!2212948588015.jpg_q50.jpg_.webp" },
+      { name: "呼吸竹纤被", price: 269, category: "竹纤维", group: "天然亲肤类", tags: ["抑菌吸汗", "会呼吸", "清爽不闷"], image: "https://img.alicdn.com/img/O1CN01PsGQzp1RvHnf0X7oR_!!2213040232173.jpg" },
+      { name: "冰感锦纶被", price: 389, category: "锦纶/尼龙", group: "凉感科技类", tags: ["接触即凉", "Q-Max值高", "物理降温"], image: "https://img.alicdn.com/imgextra/i4/253285776/O1CN01HBQulI1sXSophgatW_!!253285776-0-alimamacc.jpg" },
+      { name: "零蓄热聚乙烯被", price: 429, category: "聚乙烯", group: "凉感科技类", tags: ["不蓄热", "轻若无物", "散热快"], image: "https://g-search1.alicdn.com/img/bao/uploaded/i4/i3/552272026/O1CN01IsM64D1Qpx2CpF8Pw_!!552272026.jpg" },
+      { name: "做旧水洗棉被", price: 159, category: "水洗棉", group: "性价比实用类", tags: ["越洗越软", "机洗不变形", "免熨烫"], image: "https://img.alicdn.com/img/i1/3612387906/O1CN01shIlmk28H0RdRtKYV_!!4611686018427382338-2-saturn_solar.png" },
+      { name: "微绒磨毛被", price: 219, category: "磨毛/针织棉", group: "性价比实用类", tags: ["微绒暖意", "空调房适用", "柔软亲肤"], image: "https://g-search1.alicdn.com/img/bao/uploaded/i4/i3/2208957283131/O1CN01W4WkRi1Z03DBR1svF_!!2208957283131.jpg" },
+      { name: "艾草养生被", price: 459, category: "艾草/玻尿酸/胶原蛋白", group: "功能性保健类", tags: ["驱蚊防螨", "滋养肌肤", "天然助剂"], image: "https://img.alicdn.com/img/O1CN01w0krlL1oaQvlKASyT_!!2215610985241.jpg" },
+      { name: "经典纯棉被", price: 179, category: "纯棉", group: "天然亲肤类", tags: ["四季通用", "软糯亲肤", "高性价比"], image: "https://img.alicdn.com/img/O1CN010ttCS11po0GH6DGGZ_!!4611686018427384734-0-item_pic.jpg" },
+      { name: "凉感天丝被", price: 359, category: "天丝/莱赛尔", group: "天然亲肤类", tags: ["双重凉感", "垂顺抗皱", "高端质感"], image: "https://img.alicdn.com/bao/uploaded/i2/1630423784/O1CN01ZZtiGD1dp7krA2sEu_!!1630423784.jpg" },
+      { name: "清爽竹纤被", price: 239, category: "竹纤维", group: "天然亲肤类", tags: ["吸湿排汗", "天然抑菌", "适合夏天"], image: "https://img.alicdn.com/img/O1CN01hd53LT1a9xPVwf0yG_!!4611686018427386856-0-item_pic.jpg" },
+      { name: "可水洗锦纶被", price: 399, category: "锦纶/尼龙", group: "凉感科技类", tags: ["瞬间凉感", "可机洗", "耐用抗造"], image: "https://img.alicdn.com/img/O1CN01SFKjjf2CvXxkR1ubt_!!4611686018427382008-0-item_pic.jpg" }
+    ];
+
+    const categoryGroups = [
+      { title: "天然亲肤类", items: [
+        { name: "纯棉", desc: "软糯透气，母婴级" },
+        { name: "天丝/莱赛尔", desc: "自带凉感，丝滑垂顺" },
+        { name: "竹纤维", desc: "抑菌吸汗，会呼吸" }
+      ]},
+      { title: "凉感科技类", items: [
+        { name: "锦纶/尼龙", desc: "接触即凉，物理降温" },
+        { name: "聚乙烯", desc: "躺下不蓄热" }
+      ]},
+      { title: "性价比实用类", items: [
+        { name: "水洗棉", desc: "越洗越软，机洗不变形" },
+        { name: "磨毛/针织棉", desc: "微绒暖意，空调房适用" }
+      ]},
+      { title: "功能性保健类", items: [
+        { name: "艾草/玻尿酸/胶原蛋白", desc: "滋养肌肤，驱蚊防螨" }
+      ]}
+    ];
+
+    const LS_FAVORITES = "summer_quilt_favorites";
+    const LS_RESERVATIONS = "summer_quilt_reservations";
+
+    let activeCategory = "全部";
+    let keyword = "";
+    let compareSet = new Set();
+    let favoriteSet = new Set(JSON.parse(localStorage.getItem(LS_FAVORITES) || "[]"));
+    let reservations = JSON.parse(localStorage.getItem(LS_RESERVATIONS) || "[]");
+    let recentViewed = [];
+
+    const categoryList = document.getElementById("categoryList");
+    const productGrid = document.getElementById("productGrid");
+    const resultText = document.getElementById("resultText");
+    const searchInput = document.getElementById("searchInput");
+    const emptyState = document.getElementById("emptyState");
+    const compareBar = document.getElementById("compareBar");
+    const compareText = document.getElementById("compareText");
+    const recentList = document.getElementById("recentList");
+    const favCount = document.getElementById("favCount");
+    const reserveCount = document.getElementById("reserveCount");
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+
+    function saveFavorites() {
+      localStorage.setItem(LS_FAVORITES, JSON.stringify([...favoriteSet]));
+    }
+
+    function saveReservations() {
+      localStorage.setItem(LS_RESERVATIONS, JSON.stringify(reservations));
+    }
+
+    function getTomorrow() {
+      const date = new Date();
+      date.setDate(date.getDate() + 1);
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function categoryCount(name) {
+      if (name === "全部") return products.length;
+      return products.filter(item => item.category === name).length;
+    }
+
+    function renderCategories() {
+      categoryList.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.className = `category-btn ${activeCategory === "全部" ? "active" : ""}`;
+      allBtn.innerHTML = `
+        <span class="category-name">全部（${categoryCount("全部")}款）</span>
+        <span class="category-desc">查看所有夏凉被</span>
+      `;
+      allBtn.onclick = () => setCategory("全部");
+      categoryList.appendChild(allBtn);
+
+      categoryGroups.forEach(group => {
+        const block = document.createElement("div");
+        block.className = "category-block";
+        block.innerHTML = `<div class="category-title">${group.title}</div>`;
+
+        group.items.forEach(item => {
+          const btn = document.createElement("button");
+          btn.className = `category-btn ${activeCategory === item.name ? "active" : ""}`;
+          btn.innerHTML = `
+            <span class="category-name">${item.name}（${categoryCount(item.name)}款）</span>
+            <span class="category-desc">${item.desc}</span>
+          `;
+          btn.onclick = () => setCategory(item.name);
+          block.appendChild(btn);
+        });
+
+        categoryList.appendChild(block);
+      });
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      renderCategories();
+      renderProducts();
+    }
+
+    function getFilteredProducts() {
+      return products.filter(product => {
+        const categoryMatch = activeCategory === "全部" || product.category === activeCategory;
+        const keywordMatch = product.name.includes(keyword.trim());
+        return categoryMatch && keywordMatch;
+      });
+    }
+
+    function renderProducts() {
+      const list = getFilteredProducts();
+      productGrid.innerHTML = "";
+
+      list.forEach(product => {
+        const checked = compareSet.has(product.name) ? "checked" : "";
+        const favActive = favoriteSet.has(product.name) ? "active" : "";
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <button class="favorite ${favActive}" title="收藏" data-fav="${product.name}">❤️</button>
+          <div class="cover">
+            <span>${product.name}</span>
+            <img
+              src="${product.image}"
+              alt="${product.name}"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none';"
+            >
+          </div>
+          <div class="info-row">
+            <h3 class="name">${product.name}</h3>
+            <div class="price">${product.price}元</div>
+          </div>
+          <div class="tags">
+            ${product.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}
+          </div>
+          <div class="actions">
+            <div class="reserve-row">
+              <div class="qty">
+                <button type="button" data-minus="${product.name}">-</button>
+                <input type="number" min="1" max="10" value="1" data-qty="${product.name}">
+                <button type="button" data-plus="${product.name}">+</button>
+              </div>
+              <button class="reserve" data-reserve="${product.name}">预定</button>
+            </div>
+            <label class="compare-label ${checked ? "active" : ""}">
+              <input type="checkbox" data-compare="${product.name}" ${checked}>
+              对比
+              <span class="pulse"></span>
+            </label>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+
+      resultText.textContent = `共 ${list.length} 款产品`;
+      emptyState.style.display = list.length ? "none" : "block";
+
+      bindCardEvents();
+      updateCompareBar();
+      updateFavoriteCount();
+      updateReserveCount();
+    }
+
+    function normalizeQty(input) {
+      let value = Number(input.value || 1);
+      value = Math.max(1, Math.min(10, value));
+      input.value = value;
+      return value;
+    }
+
+    function bindCardEvents() {
+      document.querySelectorAll("[data-minus]").forEach(btn => {
+        btn.onclick = () => {
+          const input = document.querySelector(`[data-qty="${CSS.escape(btn.dataset.minus)}"]`);
+          input.value = Math.max(1, Number(input.value || 1) - 1);
+        };
+      });
+
+      document.querySelectorAll("[data-plus]").forEach(btn => {
+        btn.onclick = () => {
+          const input = document.querySelector(`[data-qty="${CSS.escape(btn.dataset.plus)}"]`);
+          input.value = Math.min(10, Number(input.value || 1) + 1);
+        };
+      });
+
+      document.querySelectorAll("[data-qty]").forEach(input => {
+        input.onchange = () => normalizeQty(input);
+      });
+
+      document.querySelectorAll("[data-reserve]").forEach(btn => {
+        btn.onclick = () => {
+          const product = products.find(item => item.name === btn.dataset.reserve);
+          const input = document.querySelector(`[data-qty="${CSS.escape(product.name)}"]`);
+          const quantity = normalizeQty(input);
+          openReserveConfirm(product, quantity);
+        };
+      });
+
+      document.querySelectorAll("[data-compare]").forEach(input => {
+        input.onchange = () => {
+          const name = input.dataset.compare;
+          if (input.checked) {
+            compareSet.add(name);
+            input.closest(".compare-label").classList.add("active");
+          } else {
+            compareSet.delete(name);
+            input.closest(".compare-label").classList.remove("active");
+          }
+          updateCompareBar();
+        };
+      });
+
+      document.querySelectorAll("[data-fav]").forEach(btn => {
+        btn.onclick = () => {
+          const name = btn.dataset.fav;
+          if (favoriteSet.has(name)) {
+            favoriteSet.delete(name);
+            btn.classList.remove("active");
+          } else {
+            favoriteSet.add(name);
+            btn.classList.add("active");
+          }
+          saveFavorites();
+          updateFavoriteCount();
+        };
+      });
+    }
+
+    function openReserveConfirm(product, quantity) {
+      modalTitle.textContent = "确认预定";
+      modalBody.innerHTML = `
+        <div class="reserve-confirm">
+          <p><strong>${product.name}</strong> · ${product.price}元 · 数量 ${quantity}</p>
+          <div class="date-row">
+            <label for="arrivalDate">请选择到店日期：</label>
+            <input id="arrivalDate" type="date" value="${getTomorrow()}">
+          </div>
+          <button class="confirm-btn" id="confirmReserve">确认预定</button>
+        </div>
+      `;
+      modal.style.display = "grid";
+
+      document.getElementById("confirmReserve").onclick = () => {
+        const date = document.getElementById("arrivalDate").value || getTomorrow();
+        reservations.unshift({
+          name: product.name,
+          price: product.price,
+          category: product.category,
+          tags: product.tags,
+          quantity,
+          arrivalDate: date,
+          createdAt: new Date().toISOString()
+        });
+        saveReservations();
+        updateReserveCount();
+        addRecent(product);
+        modal.style.display = "none";
+        alert(`已预定 ${product.name}，数量 ${quantity}，到店日期 ${date}`);
+      };
+    }
+
+    function addRecent(product) {
+      recentViewed = recentViewed.filter(item => item.name !== product.name);
+      recentViewed.unshift(product);
+      recentViewed = recentViewed.slice(0, 3);
+      renderRecent();
+    }
+
+    function renderRecent() {
+      if (!recentViewed.length) {
+        recentList.textContent = "暂无浏览记录";
+        return;
+      }
+
+      recentList.innerHTML = recentViewed
+        .map(item => `<span class="mini-item">${item.name} · ${item.price}元</span>`)
+        .join("");
+    }
+
+    function updateCompareBar() {
+      const count = compareSet.size;
+      compareText.textContent = `已选 ${count} 款对比`;
+      compareBar.style.display = count ? "flex" : "none";
+    }
+
+    function updateFavoriteCount() {
+      favCount.textContent = favoriteSet.size;
+    }
+
+    function updateReserveCount() {
+      reserveCount.textContent = reservations.length;
+    }
+
+    function makeCompareTable(list) {
+      if (!list.length) return "<p>暂无内容</p>";
+
+      const maxPrice = Math.max(...list.map(item => item.price));
+      const tagCounts = {};
+      list.forEach(item => {
+        item.tags.forEach(tag => {
+          tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+        });
+      });
+
+      return `
+        <table>
+          <thead>
+            <tr>
+              <th>被子名称</th>
+              <th>价格</th>
+              <th>材质</th>
+              <th>卖点标签</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(item => `
+              <tr>
+                <td>${item.name}</td>
+                <td class="${item.price === maxPrice ? "high-price" : ""}">${item.price}元</td>
+                <td>${item.category}</td>
+                <td>${item.tags.map(tag => `<span class="${tagCounts[tag] === 1 ? "unique" : ""}">${tag}</span>`).join("、")}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function makeReservationTable() {
+      if (!reservations.length) return "<p>还没有预定记录。</p>";
+
+      return `
+        <table>
+          <thead>
+            <tr>
+              <th>被子名称</th>
+              <th>价格</th>
+              <th>预定数量</th>
+              <th>到店日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${reservations.map(item => `
+              <tr>
+                <td>${item.name}</td>
+                <td>${item.price}元</td>
+                <td>${item.quantity}件</td>
+                <td>${item.arrivalDate}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function openModal(title, html) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modal.style.display = "grid";
+    }
+
+    document.getElementById("showCompare").onclick = () => {
+      const list = products.filter(item => compareSet.has(item.name));
+      openModal("对比详情", makeCompareTable(list));
+    };
+
+    document.getElementById("showFavorites").onclick = () => {
+      const list = products.filter(item => favoriteSet.has(item.name));
+      openModal("我的收藏", list.length ? makeCompareTable(list) : "<p>还没有收藏产品。</p>");
+    };
+
+    document.getElementById("showReservations").onclick = () => {
+      openModal("我的预定", makeReservationTable());
+    };
+
+    document.getElementById("closeModal").onclick = () => {
+      modal.style.display = "none";
+    };
+
+    modal.onclick = event => {
+      if (event.target === modal) modal.style.display = "none";
+    };
+
+    searchInput.oninput = event => {
+      keyword = event.target.value;
+      renderProducts();
+    };
+
+    renderCategories();
+    renderProducts();
+    renderRecent();
+  </script>
+</body>
+</html>
